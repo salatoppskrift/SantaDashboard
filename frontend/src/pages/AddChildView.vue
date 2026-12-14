@@ -1,8 +1,8 @@
-<script>
+<script setup lang="ts">
 import { ref } from "vue";
 
 const name = ref("");
-const age = ref<number | string("");
+const age = ref<number | string>("");
 const country = ref("");
 
 const addChild = async () => {
@@ -14,8 +14,8 @@ const addChild = async () => {
       /* Bytt ut fetchen med faktiske api endepunkt når det kommer */
   const response = await fetch ("/api/children", {
     method: "POST",
-    headers {
-      "Content-Type: "application/json",
+    headers: {
+      "Content-Type": "application/json"
     },
     body: JSON.stringify(child),
   });
