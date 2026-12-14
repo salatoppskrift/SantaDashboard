@@ -6,19 +6,10 @@ import earthImg from '../../public/assets/earth_lights_2048.png';
 import earthSpecular from '../../public/assets/earth_specular_2048.jpg'
 // recipe borrowed from: https://github.com/enderh3art/ztm-threejs-bootcamp
 
-let camera : THREE.PerspectiveCamera, scene : THREE.Scene<THREE.Object3DEventMap>, renderer : THREE.WebGPURenderer, bulbLight : THREE.PointLight, bulbMat : THREE.MeshStandardMaterial, hemiLight : THREE.HemisphereLight;
+let camera : THREE.PerspectiveCamera, scene : THREE.Scene<THREE.Object3DEventMap>, renderer : THREE.WebGPURenderer, bulbMat : THREE.MeshStandardMaterial, hemiLight : THREE.HemisphereLight;
 let ballMat : THREE.MeshStandardMaterial;
 let previousShadowMap = false;
 
-type bulbType =
-    | '110000 lm (1000W)'
-	| '3500 lm (300W)'
-	| '1700 lm (100W)'
-	| '800 lm (60W)'
-	| '400 lm (40W)'
-	| '180 lm (25W)'
-	| '20 lm (4W)'
-	| 'Off'
 type hemilumType = 
     | '0.0001 lx (Moonless Night)'
     | '0.002 lx (Night Airglow)'
@@ -32,16 +23,6 @@ type hemilumType =
 	| '18000 lx (Daylight)'
 	| '50000 lx (Direct Sun)'
 
-const bulbLuminousPowers : Record<bulbType, number>= {
-	'110000 lm (1000W)': 110000,
-	'3500 lm (300W)': 3500,
-	'1700 lm (100W)': 1700,
-	'800 lm (60W)': 800,
-	'400 lm (40W)': 400,
-	'180 lm (25W)': 180,
-	'20 lm (4W)': 20,
-	'Off': 0
-};
 const hemiLuminousIrradiances : Record<hemilumType, number>= {
 	'0.0001 lx (Moonless Night)': 0.0001,
 	'0.002 lx (Night Airglow)': 0.002,
@@ -59,7 +40,6 @@ const hemiLuminousIrradiances : Record<hemilumType, number>= {
 const params = {
 	shadows: true,
 	exposure: 0.68,
-	bulbPower: Object.keys( bulbLuminousPowers )[ 4 ] as bulbType,
 	hemiIrradiance: Object.keys( hemiLuminousIrradiances )[ 0 ] as hemilumType
 };
 
@@ -74,16 +54,11 @@ function init() {
     scene = new THREE.Scene();
 
     const bulbGeometry = new THREE.SphereGeometry( 0.02, 16, 8 );
-	bulbLight = new THREE.PointLight( 0xffee88, 1, 100, 2 );
 	bulbMat = new THREE.MeshStandardMaterial( {
 		emissive: 0xffffee,
 		emissiveIntensity: 1,
 		color: 0x000000
 	} );
-	bulbLight.add( new THREE.Mesh( bulbGeometry, bulbMat ) );
-	bulbLight.position.set( 0, 2, 0 );
-	bulbLight.castShadow = true;
-	scene.add( bulbLight );
 
     hemiLight = new THREE.HemisphereLight( 0xddeeff, 0x0f0e0d, 0.02 );
 	scene.add( hemiLight );
@@ -138,14 +113,10 @@ function init() {
             previousShadowMap = params.shadows
         }
     }
-    bulbLight.power = bulbLuminousPowers[ params.bulbPower ];
-	bulbMat.emissiveIntensity = bulbLight.intensity / Math.pow( 0.02, 2.0 ); // convert from intensity to irradiance at bulb surface
 
     hemiLight.intensity = hemiLuminousIrradiances[ params.hemiIrradiance ];
 	
     const time = Date.now() * 0.0005;
-	
-    bulbLight.position.y = Math.cos( time ) * 0.75 + 1.25;
 	
     renderer.render( scene, camera );
 }
