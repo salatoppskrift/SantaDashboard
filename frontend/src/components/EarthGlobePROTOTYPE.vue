@@ -43,8 +43,6 @@ const params = {
 	hemiIrradiance: Object.keys( hemiLuminousIrradiances )[ 0 ] as hemilumType
 };
 
-init();
-
 function init() {
     camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 0.1, 100 );
     camera.position.x = -4;
@@ -119,10 +117,12 @@ function init() {
     const time = Date.now() * 0.0005;
 	
     renderer.render( scene, camera );
+
+    return renderer.domElement;
 }
 //renderer = ;
 </script>
 
 <template>
-    <div></div>
+    <div>{{ init() }}</div>
 </template>
