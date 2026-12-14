@@ -32,7 +32,7 @@ type hemilumType =
 	| '18000 lx (Daylight)'
 	| '50000 lx (Direct Sun)'
 
-const bulbLuminousPowers : Record<bulbType, Number>= {
+const bulbLuminousPowers : Record<bulbType, number>= {
 	'110000 lm (1000W)': 110000,
 	'3500 lm (300W)': 3500,
 	'1700 lm (100W)': 1700,
@@ -138,15 +138,16 @@ function init() {
             previousShadowMap = params.shadows
         }
     }
-    bulbLight.power = bulbLuminousPowers[ params.bulbPower ] as number;
-				bulbMat.emissiveIntensity = bulbLight.intensity / Math.pow( 0.02, 2.0 ); // convert from intensity to irradiance at bulb surface
+    bulbLight.power = bulbLuminousPowers[ params.bulbPower ];
+	bulbMat.emissiveIntensity = bulbLight.intensity / Math.pow( 0.02, 2.0 ); // convert from intensity to irradiance at bulb surface
 
-				hemiLight.intensity = hemiLuminousIrradiances[ params.hemiIrradiance ];
-				const time = Date.now() * 0.0005;
-
-				bulbLight.position.y = Math.cos( time ) * 0.75 + 1.25;
-
-				renderer.render( scene, camera );
+    hemiLight.intensity = hemiLuminousIrradiances[ params.hemiIrradiance ];
+	
+    const time = Date.now() * 0.0005;
+	
+    bulbLight.position.y = Math.cos( time ) * 0.75 + 1.25;
+	
+    renderer.render( scene, camera );
 }
 //renderer = ;
 </script>
