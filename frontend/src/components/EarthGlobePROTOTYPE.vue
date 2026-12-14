@@ -114,8 +114,6 @@ function init() {
 
     hemiLight.intensity = hemiLuminousIrradiances[ params.hemiIrradiance ];
 	
-    const time = Date.now() * 0.0005;
-	
     renderer.render( scene, camera );
 
     return renderer.domElement;
