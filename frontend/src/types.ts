@@ -9,6 +9,7 @@ export type Child = {
 export type WishItem = {
     id: string,
     name: string,
+    priority: 1 | 2 | 3,
     amount: number | 1,
     description?: string
 }
