@@ -2,7 +2,7 @@
 import { ref } from "vue";
 
 const name = ref("");
-const age = ref<number | string("");
+const age = ref<number | string>("");
 const country = ref("");
 
 const addChild = async () => {
@@ -14,8 +14,8 @@ const addChild = async () => {
       /* Bytt ut fetchen med faktiske api endepunkt når det kommer */
   const response = await fetch ("/api/children", {
     method: "POST",
-    headers {
-      "Content-Type: "application/json",
+    headers: {
+      "Content-Type": "application/json",
     },
     body: JSON.stringify(child),
   });
@@ -36,13 +36,13 @@ const addChild = async () => {
 
       <div>
         <label for="name">Name</label>
-        <input id=name v-model="name" type="text" required />
+        <input id="name" v-model="name" type="text" required />
 
         <label for="age">Age</label>
-        <input id=name v-model="age" type="text" required />
+        <input id="age" v-model="age" type="text" required />
 
         <label for="country">Country</label>
-        <input id=name v-model="country" type="text" required />
+        <input id="country" v-model="country" type="text" required />
 
         <button type="submit"> Add Child </button>
       </div>
