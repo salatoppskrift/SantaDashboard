@@ -1,11 +1,18 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <nav>
+    <RouterLink to="/">Dasher</RouterLink>
+    <RouterLink to="/list">Liste</RouterLink>
+    <RouterLink to="/addchild">Legg til barn</RouterLink>
+  </nav>
+  <RouterView/>
 </template>
 
-<style scoped></style>
+<style scoped>
+  nav {
+    > * {
+      padding: 0 10px;
+    }
+  }
+</style>

@@ -9,11 +9,11 @@
         <div>
             graf
         </div>
-        <p>
+        <section>
             <h2>Ønskeliste</h2>
             <ul>
                 <li>Item 0</li>
             </ul>
-        </p>
+        </section>
     </article>
 </template>
