@@ -11,7 +11,7 @@
 
 <style scoped>
   nav {
-    > * {
+    > a {
       padding: 0 10px;
     }
   }
