@@ -14,7 +14,7 @@ export const children : Child[] = [
     return {
         id: uuidv4(),
         name,
-        country: "Norge",
+        country: Math.floor(Math.random() * 2) === 1 ? "Norge" : "Irland",
         points,
         good: points === 0 
             ? null 
