@@ -1,6 +1,324 @@
-@backend_HostAddress = http://localhost:5146
+@host = https://localhost:7255
 
-GET {{backend_HostAddress}}/weatherforecast/
+### ==========================================
+### CHILDREN
+### ==========================================
+
+### 1. Hent alle barn - forventer 200 OK
+GET {{host}}/api/children
 Accept: application/json
+
+### 2. Opprett et barn - forventer 201 Created
+# @name createChild
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola Nordmann",
+  "age": 8,
+  "country": "Norway",
+  "points": 0,
+  "good": null
+}
+
+### 3. Hent barnet vi akkurat opprettet - 200 OK
+GET {{host}}/api/children/{{createChild.response.body.$.id}}
+Accept: application/json
+
+### 4. Oppdater barnet til snill - 200 OK
+PUT {{host}}/api/children/{{createChild.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Ola Nordmann",
+  "age": 9,
+  "country": "Norway",
+  "points": 8,
+  "good": 1
+}
+
+### 5. Sjekk at oppdateringen ble lagret - 200 OK
+GET {{host}}/api/children/{{createChild.response.body.$.id}}
+
+### 6. Oppdater barnet til slem - 200 OK
+PUT {{host}}/api/children/{{createChild.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Ola Nordmann",
+  "age": 9,
+  "country": "Norway",
+  "points": -5,
+  "good": 2
+}
+
+### 7. Sett barnet tilbake til ikke vurdert - 200 OK
+PUT {{host}}/api/children/{{createChild.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Ola Nordmann",
+  "age": 9,
+  "country": "Norway",
+  "points": 0,
+  "good": null
+}
+
+### ==========================================
+### TOYS
+### ==========================================
+
+### 8. Hent alle leker - 200 OK
+GET {{host}}/api/toys
+Accept: application/json
+
+### 9. Opprett en leke til Ola - 201 Created
+# @name createToy
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Lego",
+  "priority": 1,
+  "amount": 2,
+  "description": "Et stort legosett",
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 10. Opprett enda en leke - 201 Created
+### Tester også standardverdi for amount og description
+# @name createToy2
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Fotball",
+  "priority": 2,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 11. Hent én bestemt leke - 200 OK
+GET {{host}}/api/toys/{{createToy.response.body.$.id}}
+
+### 12. Hent alle lekene til Ola - 200 OK
+### Skal returnere begge lekene
+GET {{host}}/api/toys/Child/{{createChild.response.body.$.id}}
+
+### 13. Oppdater en leke - 200 OK
+PUT {{host}}/api/toys/{{createToy.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Lego Technic",
+  "priority": 3,
+  "amount": 5,
+  "description": "Et skikkelig stort legosett",
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 14. Sjekk at endringene ble lagret - 200 OK
+GET {{host}}/api/toys/{{createToy.response.body.$.id}}
+
+### ==========================================
+### VALIDERING AV BARN
+### Disse testene SKAL gi feilmeldinger
+### ==========================================
+
+### 15. Barn uten navn - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "age": 8,
+  "country": "Norway"
+}
+
+### 16. Barn uten land - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": 8
+}
+
+### 17. For mange poeng - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": 8,
+  "country": "Norway",
+  "points": 11
+}
+
+### 18. For få poeng - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": 8,
+  "country": "Norway",
+  "points": -11
+}
+
+### 19. Ugyldig status - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": 8,
+  "country": "Norway",
+  "good": 3
+}
+
+### 20. Good satt til 0 - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": 8,
+  "country": "Norway",
+  "good": 0
+}
+
+### 21. Feil datatype på alder - 400 Bad Request
+POST {{host}}/api/children
+Content-Type: application/json
+
+{
+  "name": "Ola",
+  "age": "åtte",
+  "country": "Norway"
+}
+
+### ==========================================
+### VALIDERING AV LEKER
+### ==========================================
+
+### 22. Leke uten navn - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "priority": 1,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 23. Ugyldig prioritet - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Sykkel",
+  "priority": 4,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 24. For lav prioritet - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Sykkel",
+  "priority": 0,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 25. Leke uten ChildId - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Sykkel",
+  "priority": 1
+}
+
+### 26. For langt navn - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Dette er et veldig langt navn på en leke",
+  "priority": 1,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 27. For lang beskrivelse - 400 Bad Request
+POST {{host}}/api/toys
+Content-Type: application/json
+
+{
+  "name": "Sykkel",
+  "priority": 1,
+  "description": "Dette er en veldig lang beskrivelse som med vilje inneholder mer enn hundre tegn for å kontrollere at valideringen fungerer som forventet.",
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### ==========================================
+### TEST AV ID SOM IKKE FINNES
+### ==========================================
+
+### 28. Hent barn som ikke finnes - 404 Not Found
+GET {{host}}/api/children/finnes-ikke
+
+### 29. Hent leke som ikke finnes - 404 Not Found
+GET {{host}}/api/toys/finnes-ikke
+
+### 30. Oppdater barn som ikke finnes - 404 Not Found
+PUT {{host}}/api/children/finnes-ikke
+Content-Type: application/json
+
+{
+  "name": "Ukjent",
+  "age": 10,
+  "country": "Norway"
+}
+
+### 31. Oppdater leke som ikke finnes - 404 Not Found
+PUT {{host}}/api/toys/finnes-ikke
+Content-Type: application/json
+
+{
+  "name": "Sykkel",
+  "priority": 1,
+  "childId": "{{createChild.response.body.$.id}}"
+}
+
+### 32. Slett barn som ikke finnes - 404 Not Found
+DELETE {{host}}/api/children/finnes-ikke
+
+### 33. Slett leke som ikke finnes - 404 Not Found
+DELETE {{host}}/api/toys/finnes-ikke
+
+### ==========================================
+### SLETTING OG OPPRYDDING
+### Kjør disse til slutt!
+### ==========================================
+
+### 34. Slett første leke - 204 No Content
+DELETE {{host}}/api/toys/{{createToy.response.body.$.id}}
+
+### 35. Sjekk at leken er slettet - 404 Not Found
+GET {{host}}/api/toys/{{createToy.response.body.$.id}}
+
+### 36. Sjekk at Ola har én leke igjen - 200 OK
+GET {{host}}/api/toys/Child/{{createChild.response.body.$.id}}
+
+### 37. Slett andre leke - 204 No Content
+DELETE {{host}}/api/toys/{{createToy2.response.body.$.id}}
+
+### 38. Sjekk at ønskelisten er tom - 200 OK med []
+GET {{host}}/api/toys/Child/{{createChild.response.body.$.id}}
+
+### 39. Slett Ola - 204 No Content
+DELETE {{host}}/api/children/{{createChild.response.body.$.id}}
+
+### 40. Sjekk at Ola er slettet - 404 Not Found
+GET {{host}}/api/children/{{createChild.response.body.$.id}}
 
 ###
