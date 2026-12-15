@@ -14,6 +14,7 @@ export const children : Child[] = [
     return {
         id: uuidv4(),
         name,
+        country: "Norge",
         points,
         good: points === 0 
             ? null 
