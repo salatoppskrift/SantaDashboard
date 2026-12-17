@@ -1,4 +1,4 @@
-export type Child = {
+export interface Child {
     id: string,
     age: number,
     name: string,
@@ -8,7 +8,11 @@ export type Child = {
     wishlist: WishItem[]
 }
 
-export type Happening = {
+interface HasChildId {
+    childId: string
+}
+
+export interface Happening extends HasChildId {
     id: string,
     name: string,
     date: `${number}-${number}-${number}`,
@@ -16,10 +20,11 @@ export type Happening = {
     description?: string
 }
 
-export type WishItem = {
+export interface WishItem extends HasChildId {
     id: string,
     name: string,
     priority: 1 | 2 | 3,
     amount: number | 1,
-    description?: string
+    description?: string,
+    childId: string
 }
