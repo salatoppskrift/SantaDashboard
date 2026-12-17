@@ -1,24 +1,29 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import type { Child } from '@/types';
+import type { Child, Happening, WishItem } from '@/types';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const children = ref<Child[]>([]);
+const happenings = ref<Happening[]>([]);
+const toys = ref<WishItem[]>([]);
 const status = ref('Venter på tilkobling...');
 const connected = ref(false);
 
-const testApi = async () => {
+const testApi = async (kall: '/children' | '/toys' | '/happenings') => {
     status.value = 'Tester tilkobling...';
     connected.value = false;
-    children.value = [];
+    if (kall === '/children') children.value = [];
+    else if (kall === '/happenings') happenings.value = [];
+    else if (kall === '/toys') toys.value = [];
+    else return;
 
     try {
         if (!apiUrl) {
             throw new Error('VITE_API_URL mangler i .env.local');
         }
 
-        const response = await fetch(`${apiUrl}/children`);
+        const response = await fetch(`${apiUrl}${kall}`);
 
         if (!response.ok) {
             throw new Error(`HTTP-feil: ${response.status}`);
@@ -30,7 +35,9 @@ const testApi = async () => {
             throw new Error('Uventet svar fra API-et');
         }
 
-        children.value = data;
+        if (kall === '/children') children.value = data;
+        else if (kall === '/happenings') happenings.value = data;
+        else if (kall === '/toys') toys.value = data;
         connected.value = true;
         status.value = `Tilkoblet! ${response.status} OK`;
 
@@ -40,7 +47,9 @@ const testApi = async () => {
     }
 };
 
-onMounted(testApi);
+onMounted(() => testApi('/children'));
+onMounted(() => testApi('/toys'));
+onMounted(() => testApi('/happenings'));
 
 const childrensCountries = children.value.map(child => child.country)
     .reduce<string[]>((acc, curr) => acc.includes(curr) ? acc : [...acc, curr], []);
