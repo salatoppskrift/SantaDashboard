@@ -12,11 +12,5 @@ namespace backend.DTO
 
         [Required]
         public string Country { get; set; } = string.Empty;
-
-        [Range(-10, 10)]
-        public int Points { get; set; } = 0;
-
-        [Range(1,2)]
-        public int? Good { get; set; } = null;
     }
 }   

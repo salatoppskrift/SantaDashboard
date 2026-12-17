@@ -48,7 +48,6 @@ namespace backend.controller
 
             var toy = new Toy
             {
-                Id = Guid.NewGuid().ToString(),
                 Name = dto.Name,
                 Priority = dto.Priority,
                 Amount = dto.Amount,

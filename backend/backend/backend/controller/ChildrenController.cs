@@ -44,12 +44,9 @@ namespace backend.controller
 
             var child = new Child
             {
-                Id = Guid.NewGuid().ToString(),
                 Name = dto.Name,
                 Age = dto.Age,
                 Country = dto.Country,
-                Points = dto.Points,
-                Good = dto.Good
             };
 
             await connection.ExecuteAsync(
@@ -71,16 +68,14 @@ namespace backend.controller
                 Name = dto.Name,
                 Age = dto.Age,
                 Country = dto.Country,
-                Points = dto.Points,
-                Good = dto.Good
             };
             var rowsAffected = await connection.ExecuteAsync(
-                "UPDATE Children SET Name = @Name, Age = @Age, Country = @Country, Points = @Points, Good = @Good WHERE Id = @Id", child);
+                "UPDATE Children SET Name = @Name, Age = @Age, Country = @Country WHERE Id = @Id", child);
             if (rowsAffected == 0)
             {
                 return NotFound();
             }
-            return Ok(child);
+            return NoContent();
         }
 
         [HttpDelete("{id}")]
