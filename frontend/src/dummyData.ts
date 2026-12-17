@@ -13,6 +13,7 @@ export const children : Child[] = [
 
     return {
         id: uuidv4(),
+        age: 7,
         name,
         country: Math.floor(Math.random() * 2) === 1 ? "Norge" : "Irland",
         points,

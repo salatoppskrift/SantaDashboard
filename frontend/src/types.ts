@@ -1,5 +1,6 @@
 export type Child = {
     id: string,
+    age: number,
     name: string,
     country: string,
     points: number,

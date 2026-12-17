@@ -5,8 +5,7 @@ const name = ref("");
 const age = ref<number | string>("");
 const country = ref("");
 
-// const apiUrl = import.meta.env.API_URL;
-// console.log(apiUrl);
+const apiUrl = import.meta.env.API_URL;
 const addChild = async () => {
   const child = {
     name: name.value,
@@ -14,7 +13,7 @@ const addChild = async () => {
     country: country.value,
   };
       /* Bytt ut fetchen med faktiske api endepunkt når det kommer */
-  const response = await fetch (`https://localhost:5146/api/children`, {
+  const response = await fetch (`${apiUrl}/children`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

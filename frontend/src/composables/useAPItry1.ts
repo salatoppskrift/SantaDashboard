@@ -10,7 +10,7 @@ const status = ref('Venter på tilkobling...');
 const connected = ref(false);
 console.log("API URL:", apiUrl);
 
-export async function useAPI() {
+export function useAPI() {
     const testApi = async (kall: "children" | "toys") => {
         status.value = 'Tester tilkobling...';
         connected.value = false;
@@ -48,5 +48,5 @@ export async function useAPI() {
     onMounted(() => testApi("children"));
     onMounted(() => testApi("toys"));
 
-    await { children, toys, useAPI, status, connected, apiUrl };
+    return { children, toys, useAPI, status, connected, apiUrl };
 }
