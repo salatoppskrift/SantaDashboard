@@ -180,11 +180,11 @@ namespace backend.controller
 
             int? good = null;
 
-            if (points < 0)
+            if (points > 0)
             {
                 good = 1;
             }
-            else if (points > 0)
+            else if (points < 0)
             {
                 good = 2;
             }

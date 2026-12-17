@@ -10,5 +10,7 @@
         public int? Good { get; set; } = null;
 
         public List<Toy> Toys { get; set; } = new List<Toy>();
+
+        public decimal Score => Math.Clamp(Points, -100, 100) / 10m;
     }
 }
