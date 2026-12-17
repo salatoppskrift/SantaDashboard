@@ -11,6 +11,7 @@ const routes : readonly RouteRecordRaw[] = [
     { path: "/list", name: "List", component: () => import("../pages/ListView.vue") },
     { path: "/addchild", name: "AddChild", component: () => import("../pages/AddChildView.vue") },
     { path: "/children/:id", name: "child", component: () => import("../pages/ProfileDetailView.vue"), props: true },
+    { path: "/addHappening/:id", name: "happening", component: () => import("../pages/AddHappening.vue"), props: true },
     { path: '/:pathMatch(.*)*', component: NotFoundView }
 ]
 

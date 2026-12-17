@@ -1,11 +1,12 @@
 <script setup lang="ts">
 // import { children } from '@/dummyData';
-import type { Child } from '@/types';
+import type { Child, WishItem } from '@/types';
 import { ref, computed, onMounted } from 'vue';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const children = ref<Child[]>([]);
+const toys = ref<WishItem[]>([]);
 const status = ref('Venter på tilkobling...');
 const connected = ref(false);
 
@@ -13,6 +14,7 @@ const testApi = async () => {
     status.value = 'Tester tilkobling...';
     connected.value = false;
     children.value = [];
+    toys.value = [];
 
     try {
         if (!apiUrl) {
@@ -60,6 +62,9 @@ const child0 = computed(() => children.value.find(item => item.id === props.id))
         <div>
             graf
         </div>
+        <RouterLink :to="{ name: 'happening', params: { id } }">
+            Legg til hendelse
+        </RouterLink>
         <section>
             <h3>Ønskeliste</h3>
             <ul>
