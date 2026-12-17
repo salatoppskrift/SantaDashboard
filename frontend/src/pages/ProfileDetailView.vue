@@ -1,27 +1,30 @@
 <script setup lang="ts">
 // import { children } from '@/dummyData';
-import type { Child, WishItem } from '@/types';
+import type { Child, WishItem, Happening } from '@/types';
 import { ref, computed, onMounted } from 'vue';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const children = ref<Child[]>([]);
+const happenings = ref<Happening[]>([]);
 const toys = ref<WishItem[]>([]);
 const status = ref('Venter på tilkobling...');
 const connected = ref(false);
 
-const testApi = async () => {
+const testApi = async (kall: '/children' | '/toys' | '/happenings') => {
     status.value = 'Tester tilkobling...';
     connected.value = false;
-    children.value = [];
-    toys.value = [];
+    if (kall === '/children') children.value = [];
+    else if (kall === '/happenings') happenings.value = [];
+    else if (kall === '/toys') toys.value = [];
+    else return;
 
     try {
         if (!apiUrl) {
             throw new Error('VITE_API_URL mangler i .env.local');
         }
 
-        const response = await fetch(`${apiUrl}/children`);
+        const response = await fetch(`${apiUrl}${kall}`);
 
         if (!response.ok) {
             throw new Error(`HTTP-feil: ${response.status}`);
@@ -33,7 +36,9 @@ const testApi = async () => {
             throw new Error('Uventet svar fra API-et');
         }
 
-        children.value = data;
+        if (kall === '/children') children.value = data;
+        else if (kall === '/happenings') happenings.value = data;
+        else if (kall === '/toys') toys.value = data;
         connected.value = true;
         status.value = `Tilkoblet! ${response.status} OK`;
 
@@ -43,12 +48,16 @@ const testApi = async () => {
     }
 };
 
-onMounted(testApi);
+onMounted(() => testApi('/children'));
+onMounted(() => testApi('/toys'));
+onMounted(() => testApi('/happenings'));
 
 // const child = ref(children[0]!);
 const props = defineProps<{ id: string }>()
 
-const child0 = computed(() => children.value.find(item => item.id === props.id))
+const child0 = computed(() => children.value.find(item => item.id === props.id));
+
+console.log(toys.value);
 
 </script>
 <template>
