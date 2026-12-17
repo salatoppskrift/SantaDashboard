@@ -7,6 +7,14 @@ export type Child = {
     wishlist: WishItem[]
 }
 
+export type Happening = {
+    id: string,
+    name: string,
+    date: `${number}-${number}-${number}`,
+    points: number,
+    description?: string
+}
+
 export type WishItem = {
     id: string,
     name: string,

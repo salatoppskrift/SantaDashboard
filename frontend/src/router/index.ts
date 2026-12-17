@@ -8,7 +8,8 @@ const routes : readonly RouteRecordRaw[] = [
     { path: "/apitest", name: "ApiTest", component: DashboardView },
     { path: "/profile", name: "Profile", component: ProfileDetailView },
     { path: "/list", name: "List", component: () => import("../pages/ListView.vue") },
-    { path: "/addchild", name: "AddChild", component: () => import("../pages/AddChildView.vue") }
+    { path: "/addchild", name: "AddChild", component: () => import("../pages/AddChildView.vue") },
+    { path: "/child1", name: "Child1", component: () => import("../pages/ProfileDetailView.vue") } // TRENGER PROP
 ]
 
 export const router = createRouter({

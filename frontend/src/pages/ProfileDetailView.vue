@@ -1,6 +1,11 @@
+<script setup lang="ts">
+import { children } from '@/dummyData';
+import { ref } from 'vue';
+const child = ref(children[0]!);
+</script>
 <template>
     <article>
-        <h1>Barn 1</h1>
+        <h2>{{child?.name}}</h2>
         <ul>
             <li>
                 alder, land, etc

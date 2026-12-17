@@ -33,7 +33,7 @@ const addChild = async () => {
 <template>
     <form @submit.prevent="addChild">
       <div>
-      <h1> Add a new child </h1>
+      <h2> Add a new child </h2>
       </div>
 
       <div>

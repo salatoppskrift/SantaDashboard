@@ -2,9 +2,7 @@
 import { children } from '@/dummyData';
 </script>
 <template>
-    <header>
-        <h1>Julenissens blablabla!</h1>
-    </header>
+    <h2>Dasherboard</h2>
     <main>
         <p>Vi leverer gaver til <i>{{children.length}}</i> barn rundt i verden!</p>
     </main>
