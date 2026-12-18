@@ -54,33 +54,106 @@ onMounted(() => testApi('/happenings'));
 const childrensCountries = children.value.map(child => child.country)
     .reduce<string[]>((acc, curr) => acc.includes(curr) ? acc : [...acc, curr], []);
 
+const searchedName = ref("");
+
 </script>
 
 <template>
     <article>
-        <input type="text" name="" id="">
-        <ul>
-            <li v-for="child in children" :key="child.id">
-                <RouterLink :to="{ name: 'child', params: { id: child.id } }">
-                    {{child.name}}
-                </RouterLink>
-            </li>
-        </ul>
-        <div>
-            Filtre
-            <ul>
-                <li>Gode</li>
-                <li>Slemme</li>
+        <details>
+            <summary>
+                Filtre
+            </summary>
+            <input type="text" name="" id="" v-model="searchedName" placeholder="Søk navn"/>
+            <ul role="list filters">
                 <li>
-                    <p>
+                    <input type="checkbox" name="" id=""/>
+                    God
+                </li>
+                <li>
+                    <input type="checkbox" name="" id=""/>
+                    Slem
+                </li>
+                <li>
+                    <h3>
                         Land
-                    </p>
-                    <span v-for="land in childrensCountries">
+                    </h3>
+                    <span v-for="land in children
+                        .map(child => child.country)
+                            .reduce<string[]>((acc, curr) =>
+                                acc.includes(curr) 
+                                    ? acc 
+                                    : [...acc, curr], [])"
+                    >
                         <input type="checkbox" >
                         {{ land }}
                     </span>
                 </li>
             </ul>
+        </details>
+        <div>
+            <ul role="list children">
+                <li>
+                    <div>
+                        <div>Navn</div>
+                        <div>Poeng</div>
+                        <div></div>
+                        <div>Alder</div>
+                        <div>Land</div>
+                    </div>
+                </li>
+                <li v-for="child in children" :key="child.id">
+                    <RouterLink :to="{ name: 'child', params: { id: child.id } }">
+                        <div>{{child.name}}</div>
+                        <div>{{ child.points }}</div>
+                        <div>{{ child.points === 0 
+                            ? 'nøytral'
+                            : child.points > 0
+                                ? 'snill'
+                                : 'slem'
+                        }}</div>
+                        <div>{{ child.age }}</div>
+                        <div>{{ child.country }}</div>
+                    </RouterLink>
+                </li>
+            </ul>
         </div>
     </article>
 </template>
+<style scoped>
+ summary {
+    font-size: 1.3rem;
+    font-weight: bold;
+ }
+ ul {
+    list-style: none;
+ }
+ ul:first-child {
+    > li:first-child {
+        font-style: italic;
+        cursor: default;
+        filter: saturate(0);
+    }
+    > li > * {
+        margin: 5px;
+        background-color: #a17f30;
+        background: linear-gradient(90deg,rgb(156, 133, 78) 0%, rgb(219, 204, 127) 50%, rgb(255, 249, 193) 100%);
+        border: 3px #7e6220 solid;
+        border-radius: 20px;
+        padding: 5px 20px;
+        display: grid;
+        grid-template-columns: 2fr repeat(3, .8fr) 5fr;
+        > div:nth-child(2) {
+            text-align: center;
+        }
+        color: black;
+        text-decoration: none;
+    }
+    a:hover {
+        filter: brightness(1.1);
+    }
+    a:active {
+        filter: brightness(1.2);
+    }
+}
+</style>
